@@ -1,0 +1,9 @@
+POST http://localhost:8080/employee
+Content-Type: application/json
+
+{
+  "firstName": "Jan",
+  "lastName": "Kowalski",
+  "position": "Tester",
+  "salary": 4500
+}

@@ -18,4 +18,8 @@ public class EmployeeService {
     public List<Employee> getEmployees() {
         return employees;
     }
+
+    public void addEmployee(Employee employee) {
+        employees.add(employee);
+    }
 }
