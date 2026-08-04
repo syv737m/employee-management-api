@@ -1,9 +1,6 @@
 package com.kamil.employeemanagement;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -24,5 +21,15 @@ public class EmployeeController {
     @PostMapping("/employee")
     public void addEmployee(@RequestBody Employee employee) {
         employeeService.addEmployee(employee);
+    }
+
+    @PutMapping("/employee/{id}")
+    public boolean updateEmployee(@PathVariable int id, @RequestBody Employee employee) {
+        return employeeService.updateEmployee(id, employee);
+    }
+
+    @DeleteMapping("/employee/{id}")
+    public boolean deleteEmployee(@PathVariable int id) {
+        return employeeService.deleteEmployee(id);
     }
 }

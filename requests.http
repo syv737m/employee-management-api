@@ -1,9 +1,14 @@
-POST http://localhost:8080/employee
+### Test PUT - update employee with id 1
+PUT http://localhost:8080/employee/1
 Content-Type: application/json
 
 {
-  "firstName": "Jan",
-  "lastName": "Kowalski",
-  "position": "Tester",
-  "salary": 4500
+  "id": 1,
+  "firstName": "Anna",
+  "lastName": "Kowalska",
+  "position": "Senior Java Developer",
+  "salary": 8000
 }
+
+### Test DELETE - remove employee with id 2
+DELETE http://localhost:8080/employee/2
