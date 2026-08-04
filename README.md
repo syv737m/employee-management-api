@@ -18,9 +18,9 @@ This project demonstrates a typical layered Spring Boot architecture (Controller
 ## Features
 
 - [x] REST endpoint to list employees
-- [ ] Create new employees (`POST`)
-- [ ] Update employee details (`PUT`)
-- [ ] Delete employees (`DELETE`)
+- [x] Create new employees (`POST`)
+- [x] Update employee details (`PUT`)
+- [x] Delete employees (`DELETE`)
 - [ ] Persist data with JPA + database
 - [ ] Input validation
 
