@@ -1,3 +1,5 @@
+package com.kamil.employeemanagement;
+
 public class Employee {
 
     private String firstName;
