@@ -21,7 +21,8 @@ public class EmployeeService {
     }
 
     public Employee findById(int id) {
-        return employeeRepository.findById(id).orElse(null);
+        return employeeRepository.findById(id)
+                .orElseThrow(() -> new EmployeeNotFoundException(id));
     }
 
     public boolean updateEmployee(int id, Employee updatedEmployee) {

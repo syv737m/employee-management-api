@@ -8,3 +8,6 @@ Content-Type: application/json
   "position": "Tester",
   "salary": -500
 }
+
+### Test 404 - employee that doesn't exist
+GET http://localhost:8080/employee/999
