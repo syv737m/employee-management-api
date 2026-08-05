@@ -1,9 +1,7 @@
 package com.kamil.employeemanagement;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 
@@ -17,6 +15,11 @@ public class Employee {
     private String position;
     private double salary;
     private boolean onLeave;
+
+    @ManyToOne
+    @JoinColumn(name = "department_id")
+    @JsonIgnoreProperties("employees")
+    private Department department;
 
     public Employee() {
     }
@@ -56,5 +59,13 @@ public class Employee {
 
     public void setOnLeave(boolean onLeave) {
         this.onLeave = onLeave;
+    }
+
+    public Department getDepartment() {
+        return  department;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
     }
 }

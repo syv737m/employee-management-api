@@ -1,13 +1,13 @@
-### Test validation - invalid data
+### Add employee with department
 POST http://localhost:8080/employee
 Content-Type: application/json
 
 {
-  "firstName": "",
+  "firstName": "Jan",
   "lastName": "Kowalski",
-  "position": "Tester",
-  "salary": -500
+  "position": "Backend Developer",
+  "salary": 7000,
+  "department": {
+    "id": 1
+  }
 }
-
-### Test 404 - employee that doesn't exist
-GET http://localhost:8080/employee/999
