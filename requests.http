@@ -1,14 +1,10 @@
-### Test PUT - update employee with id 1
-PUT http://localhost:8080/employee/1
+### Add employee via JPA
+POST http://localhost:8080/employee
 Content-Type: application/json
 
 {
-  "id": 1,
   "firstName": "Anna",
-  "lastName": "Kowalska",
-  "position": "Senior Java Developer",
-  "salary": 8000
+  "lastName": "Nowak",
+  "position": "Java Developer",
+  "salary": 6000
 }
-
-### Test DELETE - remove employee with id 2
-DELETE http://localhost:8080/employee/2

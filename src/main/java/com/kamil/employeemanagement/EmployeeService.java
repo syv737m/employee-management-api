@@ -1,53 +1,42 @@
 package com.kamil.employeemanagement;
 
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class EmployeeService {
 
-    private List<Employee> employees = new ArrayList<>();
+    private final EmployeeRepository employeeRepository;
 
-    public EmployeeService() {
-       employees.add(new Employee("Anna", "Nowak", "Java developer",6000));
-       employees.add(new Employee("Piotr", "Nowak", "Pythin developer", 5000));
+    public EmployeeService(EmployeeRepository employeeRepository) {
+        this.employeeRepository = employeeRepository;
     }
 
     public List<Employee> getEmployees() {
-        return employees;
+        return employeeRepository.findAll();
     }
 
     public void addEmployee(Employee employee) {
-        employees.add(employee);
+        employeeRepository.save(employee);
     }
 
     public Employee findById(int id) {
-        for (Employee employee : employees) {
-            if (id == employee.getId()) {
-                return employee;
-            }
-        }
-        return null;
+        return employeeRepository.findById(id).orElse(null);
     }
 
-    public boolean updateEmployee(int id, Employee updateEmployee) {
-        Employee existing = findById(id);
-        if (existing == null){
+    public boolean updateEmployee(int id, Employee updatedEmployee) {
+        if (!employeeRepository.existsById(id)) {
             return false;
         }
-        employees.remove(existing);
-        employees.add(updateEmployee);
+        employeeRepository.save(updatedEmployee);
         return true;
     }
 
     public boolean deleteEmployee(int id) {
-        Employee existing = findById(id);
-        if (existing == null) {
+        if (!employeeRepository.existsById(id)) {
             return false;
         }
-        employees.remove(existing);
+        employeeRepository.deleteById(id);
         return true;
     }
 }
