@@ -1,10 +1,10 @@
-### Add employee via JPA
+### Test validation - invalid data
 POST http://localhost:8080/employee
 Content-Type: application/json
 
 {
-  "firstName": "Anna",
-  "lastName": "Nowak",
-  "position": "Java Developer",
-  "salary": 6000
+  "firstName": "",
+  "lastName": "Kowalski",
+  "position": "Tester",
+  "salary": -500
 }

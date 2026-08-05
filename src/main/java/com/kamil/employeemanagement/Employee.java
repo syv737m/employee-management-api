@@ -4,6 +4,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 
 @Entity
 public class Employee {
@@ -27,19 +29,19 @@ public class Employee {
         this.salary = salary;
         this.onLeave = false;
     }
-
+    @NotBlank(message = "First name is required")
     public String getFirstName() {
         return firstName;
     }
-
+    @NotBlank(message = "Last name is required")
     public String getLastName() {
         return lastName;
     }
-
+    @NotBlank(message = "Position is required")
     public String getPosition() {
         return position;
     }
-
+    @Positive(message = "Salary must be positive")
     public double getSalary() {
         return salary;
     }

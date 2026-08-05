@@ -1,5 +1,6 @@
 package com.kamil.employeemanagement;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,12 +20,12 @@ public class EmployeeController {
     }
 
     @PostMapping("/employee")
-    public void addEmployee(@RequestBody Employee employee) {
+    public void addEmployee(@Valid @RequestBody Employee employee) {
         employeeService.addEmployee(employee);
     }
 
     @PutMapping("/employee/{id}")
-    public boolean updateEmployee(@PathVariable int id, @RequestBody Employee employee) {
+    public boolean updateEmployee(@PathVariable int id, @Valid @RequestBody Employee employee) {
         return employeeService.updateEmployee(id, employee);
     }
 
