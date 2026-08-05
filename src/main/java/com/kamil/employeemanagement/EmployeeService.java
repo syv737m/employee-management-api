@@ -11,8 +11,8 @@ public class EmployeeService {
     private List<Employee> employees = new ArrayList<>();
 
     public EmployeeService() {
-       employees.add(new Employee(1, "Anna", "Nowak", "Java developer",6000));
-       employees.add(new Employee(2, "Piotr", "Nowak", "Pythin developer", 5000));
+       employees.add(new Employee("Anna", "Nowak", "Java developer",6000));
+       employees.add(new Employee("Piotr", "Nowak", "Pythin developer", 5000));
     }
 
     public List<Employee> getEmployees() {

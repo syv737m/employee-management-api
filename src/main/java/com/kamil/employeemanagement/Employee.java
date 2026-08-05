@@ -1,7 +1,14 @@
 package com.kamil.employeemanagement;
 
-public class Employee {
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
+@Entity
+public class Employee {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String firstName;
     private String lastName;
@@ -9,9 +16,11 @@ public class Employee {
     private double salary;
     private boolean onLeave;
 
+    public Employee() {
+    }
 
-    public Employee(int id, String firstName, String lastName, String position, double salary) {
-        this.id = id;
+
+    public Employee(String firstName, String lastName, String position, double salary) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.position = position;
