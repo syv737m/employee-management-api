@@ -14,6 +14,11 @@ public class EmployeeController {
         this.employeeService = employeeService;
     }
 
+    @GetMapping("/employee")
+    public List<Employee> getEmployees() {
+        return employeeService.getEmployees();
+    }
+
     @GetMapping("/employee/{id}")
     public Employee getEmployees(@PathVariable int id) {
         return employeeService.findById(id);
