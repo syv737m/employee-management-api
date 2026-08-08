@@ -61,4 +61,10 @@ class EmployeeServiceTest {
         assertEquals("Nowak", result.getLastName());
     }
 
+    @Test
+    void findById_whenEmployeeDoesNotExist_throwsException() {
+        when(employeeRepository.findById(999)).thenReturn(Optional.empty());
+        assertThrows(EmployeeNotFoundException.class, () -> employeeService.findById(999));
+    }
+
 }
